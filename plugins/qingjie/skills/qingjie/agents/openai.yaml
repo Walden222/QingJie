@@ -1,0 +1,4 @@
+interface:
+  display_name: "轻截"
+  short_description: "在 Mac 上安装轻截，用剪刀截取当前画面或隐藏对话窗口再截图"
+  default_prompt: "请用 $qingjie 帮我检查并打开轻截，告诉我如何用鼠标截图。"

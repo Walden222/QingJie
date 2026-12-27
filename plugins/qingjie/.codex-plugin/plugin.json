@@ -1,0 +1,23 @@
+{
+  "name": "qingjie",
+  "version": "2.1.0",
+  "description": "安装、启动和检查轻截。用 Mac 聊天窗口旁的剪刀截取当前画面，或隐藏聊天应用再框选。",
+  "skills": "./skills/",
+  "onboardingSkill": "./skills/qingjie/SKILL.md",
+  "interface": {
+    "displayName": "轻截",
+    "shortDescription": "点击聊天框旁的剪刀，截取当前界面或隐藏聊天窗口。",
+    "longDescription": "在 Mac 上安装和启动轻截，查看按钮和截屏权限的排查步骤。用鼠标框选、标注、复制或保存。图片留在本机，由你决定是否粘贴和发送。",
+    "developerName": "Walden222",
+    "category": "Productivity",
+    "websiteURL": "https://github.com/Walden222/QingJie",
+    "defaultPrompt": [
+      "帮我安装并打开轻截。",
+      "我想隐藏聊天窗口再截图。",
+      "轻截已经授权了，为什么还在弹窗？"
+    ],
+    "brandColor": "#07875E",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

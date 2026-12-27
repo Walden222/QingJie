@@ -1,0 +1,20 @@
+{
+  "name": "qingjie-tools",
+  "interface": {
+    "displayName": "轻截"
+  },
+  "plugins": [
+    {
+      "name": "qingjie",
+      "source": {
+        "source": "local",
+        "path": "./plugins/qingjie"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
