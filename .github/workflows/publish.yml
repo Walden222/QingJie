@@ -19,8 +19,10 @@ jobs:
           set -euo pipefail
           repo=Walden222/QingJie
           [[ "$(gh api "repos/$repo/git/ref/tags/v2.1.0" --jq .object.sha)" == 830b1821501018f4ebcbc4c5110927dec499d929 ]]
+          git init --quiet
+          git fetch --quiet --no-tags --depth=1 "https://github.com/$repo.git" "$GITHUB_SHA"
           for file in README.md QingJie-Mac-2.1.0.zip QingJie-Plugin-2.1.0.zip; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$repo/contents/downloads/$file?ref=$GITHUB_SHA" > "$file"
+            git show "$GITHUB_SHA:downloads/$file" > "$file"
           done
           sha256sum -c <<'DIGESTS'
           4c2e81b9f5d3dfbb43669a9933414be102cbe1010851c4548835cc4980020382  QingJie-Mac-2.1.0.zip
