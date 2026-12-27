@@ -1,0 +1,31 @@
+name: Publish QingJie 2.1.0
+on:
+  push:
+    branches: ["release/v2.1.0"]
+    paths: ["downloads/**", ".github/workflows/publish.yml"]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'Walden222/QingJie' && github.ref == 'refs/heads/release/v2.1.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the public archives and publish the existing tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=Walden222/QingJie
+          [[ "$(gh api "repos/$repo/git/ref/tags/v2.1.0" --jq .object.sha)" == 830b1821501018f4ebcbc4c5110927dec499d929 ]]
+          for file in README.md QingJie-Mac-2.1.0.zip QingJie-Plugin-2.1.0.zip; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$repo/contents/downloads/$file?ref=$GITHUB_SHA" > "$file"
+          done
+          sha256sum -c <<'DIGESTS'
+          4c2e81b9f5d3dfbb43669a9933414be102cbe1010851c4548835cc4980020382  QingJie-Mac-2.1.0.zip
+          d8730eccdd0e46437ef63af4898bfd39a63ceb37763fd92bac114713b2528c02  QingJie-Plugin-2.1.0.zip
+          DIGESTS
+          gh release create v2.1.0 --repo "$repo" --verify-tag \
+            --title '轻截 2.1.0 · 点剪刀截当前画面，点箭头隐藏聊天再截' \
+            --notes-file README.md QingJie-Mac-2.1.0.zip QingJie-Plugin-2.1.0.zip
